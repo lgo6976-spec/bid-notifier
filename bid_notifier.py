@@ -605,6 +605,11 @@ def compute_prediction(r, detail):
         min_price_pct = float(detail.get("PLNPRCE_SUCBD_STD") or 0)
         if not school or bgng_prc <= 0 or min_price_pct <= 0:
             return None
+        # 소액수의(최저가 낙찰, 003)만 예측한다. 일반/제한입찰(적격심사)은
+        # 모델이 다루는 입찰 구조가 아니라 추천값이 의미 없음.
+        dcsn = detail.get("SUCBID_DCSN_MTH_CD", "")
+        if dcsn and dcsn != "003":
+            return None
         return predictor.predict(school, bgng_prc, min_price_pct)
     except Exception as e:
         log(f"  WARNING: 낙찰 예측 계산 실패: {e}")
