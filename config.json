@@ -14,6 +14,16 @@
     "from_name": "입찰정보 알리미"
   },
   "recipient_email": "SET_VIA_GITHUB_SECRET",
+  "g2b": {
+    "_comment": "나라장터 물품 입찰공고(공공데이터포털 API). 인증키는 GitHub Secret G2B_SERVICE_KEY 로 주입. 세부품명(식육류) + 제목 키워드로 조회, 6일 창 x (30일 게시 + 6일 개찰) = 하루 약 60회 호출.",
+    "enabled": true,
+    "service_key": "SET_VIA_GITHUB_SECRET",
+    "region_keywords": ["포항", "한동대"],
+    "item_keywords": ["축산", "육류", "고기", "돼지", "한우", "한돈", "돈육", "우육", "정육"],
+    "class_codes": ["5011159801"],
+    "lookback_days": 30,
+    "exclude_keywords": ["부식", "수산물", "농산물", "가금류", "공산품"]
+  },
   "page_password": "",
   "github_pages": {
     "enabled": false,

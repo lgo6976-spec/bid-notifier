@@ -26,6 +26,7 @@ from xml.etree import ElementTree as ET
 
 import predictor
 import competitors
+import g2b
 
 _BAD_AMP_RE = re.compile(r"&(?!#\d+;|#x[0-9A-Fa-f]+;|amp;|lt;|gt;|apos;|quot;)")
 _BAD_CTRL_RE = re.compile(r"[\x00-\x08\x0B\x0C\x0E-\x1F]")
@@ -652,16 +653,19 @@ def format_result_notice(result):
     return "\n".join(lines) + "\n"
 
 
-def send_email(matches, new_count, config, newly_resolved=None):
+def send_email(matches, new_count, config, newly_resolved=None, g2b_items=None):
     """matches: 현재 조건에 맞는 전체 목록(신규가 맨 앞에, 그다음 기존이 마감순).
     그 중 신규인 것만 앞에 [신규] 표시를 붙여서, 한 메일 안에서 전체 현황 +
     무엇이 새로 생겼는지를 같이 보여준다.
     newly_resolved: 이번 실행에서 새로 개찰 결과가 확정된 건들(있으면 메일 맨
-    위에 별도 섹션으로 알린다). new_count와 newly_resolved가 둘 다 없으면
-    호출하지 않는다(호출부에서 체크)."""
+    위에 별도 섹션으로 알린다).
+    g2b_items: 나라장터 진행중 공고 [(row, is_new), ...] (g2b.collect 결과).
+    신규(학교급식/나라장터)도 개찰결과도 없으면 호출하지 않는다(호출부에서 체크)."""
     smtp_cfg = config["smtp"]
     recipients = [e.strip() for e in config["recipient_email"].split(",") if e.strip()]
     newly_resolved = newly_resolved or []
+    g2b_items = g2b_items or []
+    g2b_new_count = sum(1 for _, is_new in g2b_items if is_new)
 
     result_section = ""
     if newly_resolved:
@@ -697,6 +701,8 @@ def send_email(matches, new_count, config, newly_resolved=None):
 
     body = (
         result_section
+        + g2b.format_email_section(g2b_items)
+        + ("■■■ 학교급식(eaT) 공고 ■■■\n\n" if g2b_items else "")
         + f"신규 {new_count}건 (현재 조건에 맞는 전체 {len(matches)}건 중)\n\n"
         + "\n".join(lines)
         + f"\n\n※ [확인필요] 표시는 제목에 품목명이 안 적혀있어 축산물인지 자동으로 확신할 수 없는 소액수의 공고입니다. 직접 확인해주세요.\n"
@@ -704,6 +710,8 @@ def send_email(matches, new_count, config, newly_resolved=None):
     )
 
     subject_parts = [f"신규 {new_count}건"]
+    if g2b_new_count:
+        subject_parts.append(f"나라장터 신규 {g2b_new_count}건")
     if newly_resolved:
         subject_parts.append(f"개찰결과 {len(newly_resolved)}건")
     subject_parts.append(f"전체 {len(matches)}건")
@@ -1196,11 +1204,18 @@ def main():
     if newly_resolved:
         log(f"방금 확정된 개찰 결과 {len(newly_resolved)}건")
 
-    if new_count or newly_resolved:
+    g2b_items = []
+    try:
+        g2b_items = g2b.collect(config, log) or []
+    except Exception as e:
+        log(f"WARNING: 나라장터 수집 실패: {e}")
+    g2b_new_count = sum(1 for _, is_new in g2b_items if is_new)
+
+    if new_count or newly_resolved or g2b_new_count:
         try:
             tagged = [(r, r.get("ETN_BID_ID") not in seen_before) for r in matches_sorted]
-            send_email(tagged, new_count, config, newly_resolved)
-            log(f"이메일 발송 완료 (신규 {new_count}건 · 개찰결과 {len(newly_resolved)}건 · 전체 {len(matches_sorted)}건)")
+            send_email(tagged, new_count, config, newly_resolved, g2b_items)
+            log(f"이메일 발송 완료 (신규 {new_count}건 · 나라장터 신규 {g2b_new_count}건 · 개찰결과 {len(newly_resolved)}건 · 전체 {len(matches_sorted)}건)")
         except Exception as e:
             log(f"ERROR: 이메일 발송 실패: {e}")
 

@@ -18,11 +18,16 @@ jobs:
         with:
           python-version: '3.x'
 
+      - name: Install deps
+        # 나라장터 공고문 PDF에서 계약기간 추출용. 설치 실패해도 알림 자체는 돌아가게 한다.
+        run: pip install pypdf==7.4.0 || echo "pypdf 설치 실패 - 공고문 파싱만 건너뜀"
+
       - name: Run notifier
         env:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
           RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL }}
+          G2B_SERVICE_KEY: ${{ secrets.G2B_SERVICE_KEY }}
           DASHBOARD_FILENAME: index.html
         run: python bid_notifier.py
 
@@ -30,6 +35,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add seen_ids.json index.html run.log model_data.json company_stats.json pending_outcomes.json
+          git add seen_ids.json index.html run.log model_data.json company_stats.json pending_outcomes.json g2b_bids.json
           git diff --cached --quiet || git commit -m "daily update $(date -u +%Y-%m-%dT%H:%M:%SZ)"
           git push
