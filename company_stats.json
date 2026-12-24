@@ -1,8 +1,8 @@
 {
   "다래푸드(포항)": {
-    "participations": 40,
+    "participations": 42,
     "wins": 6,
-    "win_rate": 15.0,
+    "win_rate": 14.3,
     "win_amt_total": 103243157,
     "schools": {
       "포항여자고등학교": 3,
@@ -15,7 +15,7 @@
       "장흥중학교": 1,
       "오천고등학교": 1,
       "포항동부초등학교": 1,
-      "포항영신고등학교": 6,
+      "포항영신고등학교": 8,
       "유강중학교": 1,
       "연일초등학교": 1,
       "양학중학교": 1,
@@ -26,13 +26,13 @@
       "동지고등학교": 1,
       "세명고등학교": 1
     },
-    "last_pbanc": "20261123",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 27,
+        "participations": 29,
         "wins": 4,
         "win_amt_total": 72043157,
-        "win_rate": 14.8
+        "win_rate": 13.8
       },
       "2025": {
         "participations": 5,
@@ -182,10 +182,10 @@
     }
   },
   "주식회사 제우에프앤티": {
-    "participations": 46,
-    "wins": 17,
-    "win_rate": 37.0,
-    "win_amt_total": 198443100,
+    "participations": 47,
+    "wins": 18,
+    "win_rate": 38.3,
+    "win_amt_total": 204348100,
     "schools": {
       "포항여자고등학교": 4,
       "대구교육해양수련원": 16,
@@ -198,16 +198,16 @@
       "신흥중학교": 3,
       "유성여자고등학교": 3,
       "동지여자고등학교": 1,
-      "포항영신고등학교": 1,
+      "포항영신고등학교": 2,
       "세명고등학교": 1
     },
-    "last_pbanc": "20261123",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 30,
-        "wins": 10,
-        "win_amt_total": 111737600,
-        "win_rate": 33.3
+        "participations": 31,
+        "wins": 11,
+        "win_amt_total": 117642600,
+        "win_rate": 35.5
       },
       "2025": {
         "participations": 16,
@@ -218,9 +218,9 @@
     }
   },
   "신포항축산 영농조합법인": {
-    "participations": 183,
+    "participations": 184,
     "wins": 43,
-    "win_rate": 23.5,
+    "win_rate": 23.4,
     "win_amt_total": 386390108,
     "schools": {
       "대동고등학교": 28,
@@ -228,7 +228,7 @@
       "포항장성고등학교": 15,
       "포항항도중학교": 3,
       "포항여자전자고등학교": 5,
-      "포항영신고등학교": 4,
+      "포항영신고등학교": 5,
       "유성여자고등학교": 12,
       "영일중학교": 11,
       "창포중학교": 2,
@@ -252,13 +252,13 @@
       "세명고등학교": 2,
       "동지고등학교": 2
     },
-    "last_pbanc": "20261126",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 47,
+        "participations": 48,
         "wins": 11,
         "win_amt_total": 97865790,
-        "win_rate": 23.4
+        "win_rate": 22.9
       },
       "2025": {
         "participations": 50,
@@ -392,7 +392,7 @@
     }
   },
   "한영상사(포항)": {
-    "participations": 10,
+    "participations": 12,
     "wins": 0,
     "win_rate": 0.0,
     "win_amt_total": 0,
@@ -401,12 +401,12 @@
       "오천고등학교": 1,
       "포항동부초등학교": 1,
       "신흥중학교": 1,
-      "포항영신고등학교": 3,
+      "포항영신고등학교": 5,
       "양학중학교": 1,
       "포항원동초등학교": 1,
       "상도중학교": 1
     },
-    "last_pbanc": "20261120",
+    "last_pbanc": "20261218",
     "by_year": {
       "2025": {
         "participations": 1,
@@ -415,7 +415,7 @@
         "win_rate": 0.0
       },
       "2026": {
-        "participations": 9,
+        "participations": 11,
         "wins": 0,
         "win_amt_total": 0,
         "win_rate": 0.0
@@ -776,15 +776,15 @@
     }
   },
   "해마루 F&B": {
-    "participations": 12,
-    "wins": 1,
-    "win_rate": 8.3,
-    "win_amt_total": 38992000,
+    "participations": 14,
+    "wins": 2,
+    "win_rate": 14.3,
+    "win_amt_total": 48341000,
     "schools": {
       "오천고등학교": 1,
       "포항동부초등학교": 1,
       "신흥중학교": 1,
-      "포항영신고등학교": 3,
+      "포항영신고등학교": 5,
       "유강중학교": 1,
       "연일초등학교": 1,
       "양학중학교": 1,
@@ -792,25 +792,25 @@
       "창포중학교": 1,
       "상도중학교": 1
     },
-    "last_pbanc": "20261120",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 12,
-        "wins": 1,
-        "win_amt_total": 38992000,
-        "win_rate": 8.3
+        "participations": 14,
+        "wins": 2,
+        "win_amt_total": 48341000,
+        "win_rate": 14.3
       }
     }
   },
   "단디푸드(포항)": {
-    "participations": 11,
+    "participations": 13,
     "wins": 2,
-    "win_rate": 18.2,
+    "win_rate": 15.4,
     "win_amt_total": 111950000,
     "schools": {
       "오천고등학교": 1,
       "신흥중학교": 1,
-      "포항영신고등학교": 3,
+      "포항영신고등학교": 5,
       "유강중학교": 1,
       "연일초등학교": 1,
       "양학중학교": 1,
@@ -818,44 +818,17 @@
       "상도중학교": 1,
       "창포중학교": 1
     },
-    "last_pbanc": "20261120",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 11,
+        "participations": 13,
         "wins": 2,
         "win_amt_total": 111950000,
-        "win_rate": 18.2
+        "win_rate": 15.4
       }
     }
   },
   "37상사": {
-    "participations": 12,
-    "wins": 0,
-    "win_rate": 0.0,
-    "win_amt_total": 0,
-    "schools": {
-      "오천고등학교": 1,
-      "포항동부초등학교": 1,
-      "신흥중학교": 1,
-      "포항영신고등학교": 3,
-      "유강중학교": 1,
-      "연일초등학교": 1,
-      "양학중학교": 1,
-      "포항원동초등학교": 1,
-      "상도중학교": 1,
-      "창포중학교": 1
-    },
-    "last_pbanc": "20261120",
-    "by_year": {
-      "2026": {
-        "participations": 12,
-        "wins": 0,
-        "win_amt_total": 0,
-        "win_rate": 0.0
-      }
-    }
-  },
-  "효성푸드(포항)": {
     "participations": 14,
     "wins": 0,
     "win_rate": 0.0,
@@ -864,7 +837,34 @@
       "오천고등학교": 1,
       "포항동부초등학교": 1,
       "신흥중학교": 1,
-      "포항영신고등학교": 3,
+      "포항영신고등학교": 5,
+      "유강중학교": 1,
+      "연일초등학교": 1,
+      "양학중학교": 1,
+      "포항원동초등학교": 1,
+      "상도중학교": 1,
+      "창포중학교": 1
+    },
+    "last_pbanc": "20261218",
+    "by_year": {
+      "2026": {
+        "participations": 14,
+        "wins": 0,
+        "win_amt_total": 0,
+        "win_rate": 0.0
+      }
+    }
+  },
+  "효성푸드(포항)": {
+    "participations": 16,
+    "wins": 0,
+    "win_rate": 0.0,
+    "win_amt_total": 0,
+    "schools": {
+      "오천고등학교": 1,
+      "포항동부초등학교": 1,
+      "신흥중학교": 1,
+      "포항영신고등학교": 5,
       "유강중학교": 1,
       "연일초등학교": 1,
       "양학중학교": 1,
@@ -873,10 +873,10 @@
       "포항장성고등학교": 1,
       "창포중학교": 1
     },
-    "last_pbanc": "20261120",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 14,
+        "participations": 16,
         "wins": 0,
         "win_amt_total": 0,
         "win_rate": 0.0
@@ -909,46 +909,46 @@
     }
   },
   "연오푸드": {
-    "participations": 11,
+    "participations": 13,
     "wins": 2,
-    "win_rate": 18.2,
+    "win_rate": 15.4,
     "win_amt_total": 83790000,
     "schools": {
       "오천고등학교": 1,
       "포항동부초등학교": 1,
       "신흥중학교": 1,
-      "포항영신고등학교": 3,
+      "포항영신고등학교": 5,
       "유강중학교": 1,
       "연일초등학교": 1,
       "양학중학교": 1,
       "포항원동초등학교": 1,
       "창포중학교": 1
     },
-    "last_pbanc": "20261120",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 11,
+        "participations": 13,
         "wins": 2,
         "win_amt_total": 83790000,
-        "win_rate": 18.2
+        "win_rate": 15.4
       }
     }
   },
   "주식회사한마을유통": {
-    "participations": 5,
+    "participations": 7,
     "wins": 0,
     "win_rate": 0.0,
     "win_amt_total": 0,
     "schools": {
       "오천고등학교": 1,
-      "포항영신고등학교": 2,
+      "포항영신고등학교": 4,
       "연일초등학교": 1,
       "창포중학교": 1
     },
-    "last_pbanc": "20261022",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 5,
+        "participations": 7,
         "wins": 0,
         "win_amt_total": 0,
         "win_rate": 0.0
@@ -956,15 +956,15 @@
     }
   },
   "(주)하나식품": {
-    "participations": 13,
+    "participations": 15,
     "wins": 1,
-    "win_rate": 7.7,
+    "win_rate": 6.7,
     "win_amt_total": 27312000,
     "schools": {
       "오천고등학교": 1,
       "포항동부초등학교": 1,
       "신흥중학교": 1,
-      "포항영신고등학교": 3,
+      "포항영신고등학교": 5,
       "유강중학교": 1,
       "연일초등학교": 1,
       "양학중학교": 1,
@@ -972,51 +972,51 @@
       "상도중학교": 2,
       "창포중학교": 1
     },
-    "last_pbanc": "20261120",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 13,
+        "participations": 15,
         "wins": 1,
         "win_amt_total": 27312000,
-        "win_rate": 7.7
+        "win_rate": 6.7
       }
     }
   },
   "흥해푸드": {
-    "participations": 11,
+    "participations": 13,
     "wins": 2,
-    "win_rate": 18.2,
+    "win_rate": 15.4,
     "win_amt_total": 94240000,
     "schools": {
       "오천고등학교": 1,
       "포항동부초등학교": 1,
       "신흥중학교": 1,
-      "포항영신고등학교": 3,
+      "포항영신고등학교": 5,
       "유강중학교": 1,
       "연일초등학교": 1,
       "양학중학교": 1,
       "포항원동초등학교": 1,
       "창포중학교": 1
     },
-    "last_pbanc": "20261120",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 11,
+        "participations": 13,
         "wins": 2,
         "win_amt_total": 94240000,
-        "win_rate": 18.2
+        "win_rate": 15.4
       }
     }
   },
   "(주)성곡푸드": {
-    "participations": 12,
+    "participations": 14,
     "wins": 0,
     "win_rate": 0.0,
     "win_amt_total": 0,
     "schools": {
       "오천고등학교": 1,
       "신흥중학교": 1,
-      "포항영신고등학교": 3,
+      "포항영신고등학교": 5,
       "유강중학교": 1,
       "연일초등학교": 1,
       "양학중학교": 1,
@@ -1024,10 +1024,10 @@
       "상도중학교": 2,
       "창포중학교": 1
     },
-    "last_pbanc": "20261120",
+    "last_pbanc": "20261218",
     "by_year": {
       "2026": {
-        "participations": 12,
+        "participations": 14,
         "wins": 0,
         "win_amt_total": 0,
         "win_rate": 0.0
@@ -1051,6 +1051,24 @@
         "wins": 1,
         "win_amt_total": 16850000,
         "win_rate": 20.0
+      }
+    }
+  },
+  "주식회사 이솔": {
+    "participations": 2,
+    "wins": 1,
+    "win_rate": 50.0,
+    "win_amt_total": 34145440,
+    "schools": {
+      "포항영신고등학교": 2
+    },
+    "last_pbanc": "20261218",
+    "by_year": {
+      "2026": {
+        "participations": 2,
+        "wins": 1,
+        "win_amt_total": 34145440,
+        "win_rate": 50.0
       }
     }
   }

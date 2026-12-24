@@ -3223,5 +3223,50 @@
     "win_sajeong_pct": 90.825,
     "win_bid_amt": 12583600,
     "margin": 0.8250000000000028
+  },
+  {
+    "bid_id": "5848465",
+    "school": "포항영신고등학교",
+    "bid_nm": "포항영신고등학교 소액수의",
+    "pbanc": "20261218",
+    "bgng_prc": 39000000,
+    "plnprc": 38727677,
+    "plnprc_ratio": 0.9930173589743589,
+    "std_pct": 88.0,
+    "dcsn_mth": "003",
+    "n_participants": 12,
+    "win_sajeong_pct": 88.168,
+    "win_bid_amt": 34145440,
+    "margin": 0.16800000000000637
+  },
+  {
+    "bid_id": "5848464",
+    "school": "포항영신고등학교",
+    "bid_nm": "포항영신고등학교 소액수의",
+    "pbanc": "20261218",
+    "bgng_prc": 6600000,
+    "plnprc": 6641472,
+    "plnprc_ratio": 1.0062836363636363,
+    "std_pct": 88.0,
+    "dcsn_mth": "003",
+    "n_participants": 3,
+    "win_sajeong_pct": 88.911,
+    "win_bid_amt": 5905000,
+    "margin": 0.9110000000000014
+  },
+  {
+    "bid_id": "5848463",
+    "school": "포항영신고등학교",
+    "bid_nm": "포항영신고등학교 소액수의",
+    "pbanc": "20261218",
+    "bgng_prc": 10400000,
+    "plnprc": 10363332,
+    "plnprc_ratio": 0.9964742307692308,
+    "std_pct": 90.0,
+    "dcsn_mth": "003",
+    "n_participants": 11,
+    "win_sajeong_pct": 90.212,
+    "win_bid_amt": 9349000,
+    "margin": 0.2120000000000033
   }
 ]
