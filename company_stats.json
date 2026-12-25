@@ -55,9 +55,9 @@
     }
   },
   "태화축산": {
-    "participations": 194,
+    "participations": 195,
     "wins": 55,
-    "win_rate": 28.4,
+    "win_rate": 28.2,
     "win_amt_total": 478714790,
     "schools": {
       "포항여자고등학교": 8,
@@ -66,7 +66,7 @@
       "포항장성고등학교": 15,
       "포항항도중학교": 3,
       "포항여자전자고등학교": 5,
-      "포항영신고등학교": 4,
+      "포항영신고등학교": 5,
       "유성여자고등학교": 16,
       "영일중학교": 12,
       "창포중학교": 2,
@@ -90,13 +90,13 @@
       "세명고등학교": 2,
       "동지고등학교": 2
     },
-    "last_pbanc": "20261126",
+    "last_pbanc": "20261223",
     "by_year": {
       "2026": {
-        "participations": 46,
+        "participations": 47,
         "wins": 12,
         "win_amt_total": 125130400,
-        "win_rate": 26.1
+        "win_rate": 25.5
       },
       "2025": {
         "participations": 49,
@@ -119,9 +119,9 @@
     }
   },
   "장기농장 미보축산": {
-    "participations": 167,
+    "participations": 168,
     "wins": 37,
-    "win_rate": 22.2,
+    "win_rate": 22.0,
     "win_amt_total": 369699800,
     "schools": {
       "포항여자고등학교": 7,
@@ -149,17 +149,17 @@
       "구정초등학교": 1,
       "포항해맞이초등학교": 1,
       "상도중학교": 1,
-      "포항영신고등학교": 2,
+      "포항영신고등학교": 3,
       "동지고등학교": 2,
       "세명고등학교": 1
     },
-    "last_pbanc": "20261126",
+    "last_pbanc": "20261223",
     "by_year": {
       "2026": {
-        "participations": 41,
+        "participations": 42,
         "wins": 9,
         "win_amt_total": 111073600,
-        "win_rate": 22.0
+        "win_rate": 21.4
       },
       "2025": {
         "participations": 36,
@@ -182,10 +182,10 @@
     }
   },
   "주식회사 제우에프앤티": {
-    "participations": 47,
-    "wins": 18,
-    "win_rate": 38.3,
-    "win_amt_total": 204348100,
+    "participations": 48,
+    "wins": 19,
+    "win_rate": 39.6,
+    "win_amt_total": 209500200,
     "schools": {
       "포항여자고등학교": 4,
       "대구교육해양수련원": 16,
@@ -198,16 +198,16 @@
       "신흥중학교": 3,
       "유성여자고등학교": 3,
       "동지여자고등학교": 1,
-      "포항영신고등학교": 2,
+      "포항영신고등학교": 3,
       "세명고등학교": 1
     },
-    "last_pbanc": "20261218",
+    "last_pbanc": "20261223",
     "by_year": {
       "2026": {
-        "participations": 31,
-        "wins": 11,
-        "win_amt_total": 117642600,
-        "win_rate": 35.5
+        "participations": 32,
+        "wins": 12,
+        "win_amt_total": 122794700,
+        "win_rate": 37.5
       },
       "2025": {
         "participations": 16,
@@ -218,9 +218,9 @@
     }
   },
   "신포항축산 영농조합법인": {
-    "participations": 184,
+    "participations": 185,
     "wins": 43,
-    "win_rate": 23.4,
+    "win_rate": 23.2,
     "win_amt_total": 386390108,
     "schools": {
       "대동고등학교": 28,
@@ -228,7 +228,7 @@
       "포항장성고등학교": 15,
       "포항항도중학교": 3,
       "포항여자전자고등학교": 5,
-      "포항영신고등학교": 5,
+      "포항영신고등학교": 6,
       "유성여자고등학교": 12,
       "영일중학교": 11,
       "창포중학교": 2,
@@ -252,13 +252,13 @@
       "세명고등학교": 2,
       "동지고등학교": 2
     },
-    "last_pbanc": "20261218",
+    "last_pbanc": "20261223",
     "by_year": {
       "2026": {
-        "participations": 48,
+        "participations": 49,
         "wins": 11,
         "win_amt_total": 97865790,
-        "win_rate": 22.9
+        "win_rate": 22.4
       },
       "2025": {
         "participations": 50,

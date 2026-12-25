@@ -3268,5 +3268,20 @@
     "win_sajeong_pct": 90.212,
     "win_bid_amt": 9349000,
     "margin": 0.2120000000000033
+  },
+  {
+    "bid_id": "5849094",
+    "school": "포항영신고등학교",
+    "bid_nm": "포항영신고등학교 소액수의 [재입찰]",
+    "pbanc": "20261223",
+    "bgng_prc": 5600000,
+    "plnprc": 5651619,
+    "plnprc_ratio": 1.0092176785714286,
+    "std_pct": 90.0,
+    "dcsn_mth": "003",
+    "n_participants": 4,
+    "win_sajeong_pct": 91.161,
+    "win_bid_amt": 5152100,
+    "margin": 1.1610000000000014
   }
 ]
