@@ -275,8 +275,17 @@ def fetch_bid_detail(bid_id):
 
 
 def fetch_bid_outcome(bid_id):
-    """개찰 결과 수집용: ds_info + ds_bidList(전체 참가업체 순위/사정률)를 한 번에 조회한다.
-    아직 낙찰 확정 전(유찰/취소/진행중)이거나 조회 실패면 None."""
+    """개찰 결과 수집용: ds_info + ds_bidList(전체 참가업체 사정률)를 한 번에 조회한다.
+    낙찰이면 {"status": "낙찰", info, participants, winner},
+    유찰이면 {"status": "유찰", info, participants(보통 비어 있음), winner: None}.
+    아직 결과 전(취소/진행중)이거나 조회 실패면 None.
+
+    ※ 2026-12-28 수정 두 가지:
+    - 낙찰자는 BID_STT_NM == "낙찰"로 찾는다. 예전엔 RNK == "1"도 요구했는데, RNK는
+      가격 순위가 아니라서(예: 5210446은 낙찰자가 RNK 5) 낙찰자가 RNK 1이 아닌 건
+      (2023년 이후 키워드 매칭 낙찰 53건, 그중 축산 16건)이 통째로 버려지고 있었다.
+    - 유찰(전원 최저가 미달 등)도 예정가격은 확정되므로 기록한다. 예전엔 버려서, 예정가격이
+      높게 나온 건만 체계적으로 빠지는 편향이 있었다(축산 유찰 41건, 예정가격 평균 100.83%)."""
     body = DETAIL_REQUEST_TEMPLATE.format(ns=NS, bid_id=bid_id)
     try:
         text = http_post(DETAIL_API_URL, body, timeout=30)
@@ -293,8 +302,9 @@ def fetch_bid_outcome(bid_id):
     for col in info_row.findall(f"{{{NS}}}Col"):
         info[col.get("id")] = (col.text or "").strip()
 
-    if info.get("ELCTRN_BID_STT_NM") != "낙찰":
-        return None  # 아직 낙찰 확정 전
+    status = info.get("ELCTRN_BID_STT_NM")
+    if status not in ("낙찰", "유찰"):
+        return None  # 아직 결과 확정 전(진행중/취소 등)
 
     bidlist_ds = root.find(f"{{{NS}}}Dataset[@id='ds_bidList']")
     participants = []
@@ -305,12 +315,34 @@ def fetch_bid_outcome(bid_id):
             for col in row_el.findall(f"{{{NS}}}Col"):
                 row[col.get("id")] = (col.text or "").strip()
             participants.append(row)
-            if row.get("RNK") == "1" and row.get("BID_STT_NM") == "낙찰":
+            if row.get("BID_STT_NM") == "낙찰":
                 winner = row
 
-    if not winner:
+    if status == "낙찰" and not winner:
         return None
-    return {"info": info, "participants": participants, "winner": winner}
+    return {"status": status, "info": info, "participants": participants, "winner": winner}
+
+
+# 축산 입찰 판정용. "OO학교 소액수의"처럼 제목에 품목이 없는 공고는 식재료 일반(채소/공산품)
+# 입찰일 수도 있어서, 제목에 축산 품목이 있거나 축산 전문업체가 참가한 건만 축산으로 본다
+# (2026-12-28: 9~12월 식재료 일반 입찰 15건이 학습 데이터에 섞여 있던 것을 발견).
+# 2023년 이후 낙찰 371건에서 "제목에 축산 품목" 건은 전부 이 3사 중 한 곳 이상이 참가했다.
+MEAT_SPECIALISTS = {"장기농장 미보축산", "태화축산", "신포항축산 영농조합법인"}
+MEAT_TITLE_KEYWORDS = ["고기", "축산", "돼지", "육류", "한우", "축산물", "우돈"]
+
+
+def _shipper_name(row):
+    return (row.get("SHIPPER_NM") or "").replace("\xa0", " ").strip()
+
+
+def is_meat_bid(bid_nm, participants):
+    """축산 입찰이면 True, 아니면 False. 참가업체가 안 보이는 유찰 건이면서 제목에도
+    품목이 없으면 판단 불가라 None."""
+    if any(kw in (bid_nm or "") for kw in MEAT_TITLE_KEYWORDS):
+        return True
+    if not participants:
+        return None
+    return any(_shipper_name(p) in MEAT_SPECIALISTS for p in participants)
 
 
 def outcome_to_model_record(bid_id, outcome):
@@ -318,15 +350,21 @@ def outcome_to_model_record(bid_id, outcome):
     필요한 값이 없거나 이상하면 None(이 건은 학습 데이터로 못 쓴다는 뜻)."""
     info = outcome["info"]
     winner = outcome["winner"]
+    yuchal = outcome.get("status") == "유찰"
     try:
         bgng_prc = int(info.get("BGNG_PRC") or 0)
         plnprc = int(info.get("ELCTRN_BID_PLNPRC") or 0)
         std_pct = float(info.get("PLNPRCE_SUCBD_STD") or 0)
-        win_sajeong_pct = float(winner.get("SAJEONG_PCT") or 0)
-        win_bid_amt = int(winner.get("BID_CALC_AMT") or 0)
+        if yuchal:
+            win_sajeong_pct, win_bid_amt = None, None
+            n_participants = int(info.get("BID_CNT") or 0)  # 유찰은 참가업체 목록이 공개되지 않음
+        else:
+            win_sajeong_pct = float(winner.get("SAJEONG_PCT") or 0)
+            win_bid_amt = int(winner.get("BID_CALC_AMT") or 0)
+            n_participants = len(outcome["participants"])
     except (TypeError, ValueError):
         return None
-    if bgng_prc <= 0 or plnprc <= 0 or std_pct <= 0 or win_sajeong_pct <= 0:
+    if bgng_prc <= 0 or plnprc <= 0 or std_pct <= 0 or (not yuchal and win_sajeong_pct <= 0):
         return None
     return {
         "bid_id": bid_id,
@@ -338,10 +376,12 @@ def outcome_to_model_record(bid_id, outcome):
         "plnprc_ratio": plnprc / bgng_prc,
         "std_pct": std_pct,
         "dcsn_mth": info.get("SUCBID_DCSN_MTH_CD", ""),
-        "n_participants": len(outcome["participants"]),
+        "n_participants": n_participants,
         "win_sajeong_pct": win_sajeong_pct,
         "win_bid_amt": win_bid_amt,
-        "margin": win_sajeong_pct - std_pct,
+        "margin": None if yuchal else win_sajeong_pct - std_pct,
+        "yuchal": yuchal,
+        "meat": is_meat_bid(info.get("BID_NM", ""), outcome["participants"]),
     }
 
 
@@ -360,7 +400,7 @@ def merge_company_stats(stats, record, participants):
         cs["schools"][record["school"]] = cs["schools"].get(record["school"], 0) + 1
         yr = cs["by_year"].setdefault(year, {"participations": 0, "wins": 0, "win_amt_total": 0, "win_rate": 0})
         yr["participations"] += 1
-        is_win = row.get("RNK") == "1" and row.get("BID_STT_NM") == "낙찰"
+        is_win = row.get("BID_STT_NM") == "낙찰"  # RNK는 가격 순위가 아니라서 쓰지 않는다
         if is_win:
             cs["wins"] += 1
             cs["win_amt_total"] += record["win_bid_amt"]
@@ -438,10 +478,15 @@ def update_historical_data(matches, config):
             record = outcome_to_model_record(bid_id, outcome)
             if record:
                 model_data.append(record)
-                merge_company_stats(company_stats, record, outcome["participants"])
                 known_ids.add(bid_id)
                 new_records += 1
-                newly_resolved.append(_build_result_notice(record, outcome))
+                # 유찰은 예정가격만 기록(예측 학습에는 predictor.py가 제외). 참가업체 목록이
+                # 공개되지 않아 업체 통계/개찰결과 알림 대상은 아니다.
+                # 업체 통계(경쟁사 순위표)는 축산 입찰만 집계한다.
+                if not record["yuchal"]:
+                    if record["meat"] is not False:
+                        merge_company_stats(company_stats, record, outcome["participants"])
+                    newly_resolved.append(_build_result_notice(record, outcome))
             resolved_ids.append(bid_id)
         else:
             first_seen = meta.get("first_seen", "")
@@ -468,13 +513,27 @@ def update_historical_data(matches, config):
 def _build_result_notice(record, outcome):
     """방금 확정된 개찰 결과 하나를 이메일 알림용 dict로 변환.
     우리 회사(장기농장 미보축산)가 그 건에 참여했는지, 참여했다면 이겼는지까지 담는다."""
-    our = next((p for p in outcome["participants"] if (p.get("SHIPPER_NM") or "").replace("\xa0", " ").strip() == competitors.OUR_COMPANY), None)
+    our = next((p for p in outcome["participants"] if _shipper_name(p) == competitors.OUR_COMPANY), None)
+    our_rank = None
     if our:
         try:
             our_sajeong_pct = float(our.get("SAJEONG_PCT") or 0)
         except (TypeError, ValueError):
             our_sajeong_pct = None
-        is_win = our.get("RNK") == "1" and our.get("BID_STT_NM") == "낙찰"
+        is_win = our.get("BID_STT_NM") == "낙찰"
+        # RNK는 가격 순위가 아니므로(유효/무효가 뒤섞여 나옴) 직접 계산한다:
+        # 최저가 이상(유효) 업체들 중 금액이 낮은 순서. 미달이면 "무효".
+        def _amt(p):
+            try:
+                return int(p.get("EFT_ALL_AMT") or 0)
+            except (TypeError, ValueError):
+                return 0
+        plnprc, std_pct = record["plnprc"], record["std_pct"]
+        if _amt(our) * 100 >= plnprc * std_pct:
+            our_rank = 1 + sum(1 for p in outcome["participants"]
+                               if p is not our and _amt(p) * 100 >= plnprc * std_pct and _amt(p) < _amt(our))
+        else:
+            our_rank = "무효"
     else:
         our_sajeong_pct = None
         is_win = None
@@ -484,7 +543,7 @@ def _build_result_notice(record, outcome):
         "participated": our is not None,
         "is_win": is_win,
         "our_sajeong_pct": our_sajeong_pct,
-        "our_rank": our.get("RNK") if our else None,
+        "our_rank": our_rank,
         "win_sajeong_pct": record["win_sajeong_pct"],
         "win_bid_amt": record["win_bid_amt"],
         "n_participants": record["n_participants"],
@@ -646,7 +705,8 @@ def format_result_notice(result):
         outcome_label = "낙찰 실패"
     lines = [f"■ [{outcome_label}] {result['bid_nm']}", f"   수요기관: {result['school']}"]
     if result["participated"]:
-        lines.append(f"   우리 사정률: {result['our_sajeong_pct']}% ({result['our_rank']}위 / 참여 {result['n_participants']}개사)")
+        rank_txt = "최저가 미달(무효)" if result["our_rank"] == "무효" else f"유효 {result['our_rank']}위"
+        lines.append(f"   우리 사정률: {result['our_sajeong_pct']}% ({rank_txt} / 참여 {result['n_participants']}개사)")
     else:
         lines.append(f"   참여사수: {result['n_participants']}개사")
     lines.append(f"   낙찰: {result['win_sajeong_pct']}% · {result['win_bid_amt']:,}원")
